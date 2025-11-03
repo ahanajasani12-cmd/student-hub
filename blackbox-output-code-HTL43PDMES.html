@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Solace Hub - Home</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #e1bee7, #bbdefb);
+            color: #4a148c;
+            margin: 0;
+            padding: 0;
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .hero {
+            background-image: url('https://via.placeholder.com/1200x400/6a1b9a/ffffff?text=Empower+Your+Journey');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .hero h1 { font-size: 3em; margin: 0; }
+        header {
+            background-color: #6a1b9a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav { margin: 10px; }
+        nav a {
+            margin: 0 15px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: #ff9800; }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            animation: slideUp 0.8s ease-out;
+        }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .intro {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .cta-button {
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .cta-button:hover { background-color: #e65100; }
+        .mood-tracker {
+            margin: 30px 0;
+            text-align: center;
+            background: #f3e5f5;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .mood-tracker select {
+            padding: 10px;
+            border-radius: 5px;
+            border: 2px solid #6a1b9a;
+        }
+        .mood-tracker button {
+            background-color: #6a1b9a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background 0.3s;
+        }
+        .mood-tracker button:hover { background-color: #4a148c; }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #6a1b9a;
+            color: white;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🌟 Student Solace Hub 🌟</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="affirmations.html">Affirmations</a>
+            <a href="quotes.html">Quotes</a>
+            <a href="tips.html">Self-Care Tips</a>
+        </nav>
+    </header>
+    
+    <div class="hero">
+        <div>
+            <h1>Empower Your Journey</h1>
+            <p>Discover strength within yourself</p>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="intro">
+            <p>Welcome to Student Solace Hub, a safe space designed just for you. As a student navigating the ups and downs of life, it's easy to feel lonely or demotivated amidst the pressures of studies, friendships, and self-discovery. But remember, you're not alone—every challenge is an opportunity to grow stronger. Here, you'll find daily affirmations to boost your confidence, inspiring quotes to reignite your passion, and practical self-care tips to nurture your well-being. Take a deep breath, explore the pages, and let's turn those tough days into triumphs. You've got this! 💪</p>
+        </div>
+        
+        <button class="cta-button" onclick="window.location.href='affirmations.html'">Start Your Day with Affirmations</button>
+        
+        <div class="mood-tracker">
+            <h3>How are you feeling today? 😊</h3>
+            <select id="mood">
+                <option value="happy">Happy</option>
+                <option value="sad">Sad</option>
+                <option value="motivated">Motivated</option>
+                <option value="lonely">Lonely</option>
+                <option value="tired">Tired</option>
+            </select>
+            <button onclick="trackMood()">Track My Mood</button>
+            <p id="mood-response"></p>
+        </div>
+        
+        <p>Navigate to the pages above for personalized inspiration!</p>
+    </div>
+    
+    <footer>
+        <p>Need help? Reach out to a counselor. This is not a substitute for professional advice.</p>
+    </footer>
+    
+    <script>
+        function trackMood() {
+            const mood = document.getElementById('mood').value;
+            const responses = {
+                happy: "Awesome! Keep that energy! 🌞",
+                sad: "It's okay to feel this way. Check out our affirmations for a lift.",
+                motivated: "Go crush it! 💥",
+                lonely: "You're not alone—explore our tips for connection.",
+                tired: "Rest up! Self-care is key. 😴"
+            };
+            document.getElementById('mood-response').textContent = responses[mood];
+        }
+    </script>
+</body>
+</html>
